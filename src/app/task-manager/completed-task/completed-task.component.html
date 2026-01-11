@@ -1,0 +1,36 @@
+<section class="task-manager">
+  <h1>Task Manager</h1>
+  <div class="add-task ">
+    <input type="text"  placeholder="Add new task" [(ngModel)]="task" appRestrictInitialSpace
+    (input)="task ? hasErr = false : true " [ngClass]="{'inp-err': hasErr}"/>
+    <button (click)="addTask()" [disabled]="!task" [ngStyle]="{'opacity': !task ? '.5' : '1'}">Add</button>
+  </div>
+
+  <div class="task-menu ">
+    <a href="javascript:void(0)" [routerLink]="['/task-manager/all-task']" [routerLinkActive]="'active'">All</a>
+    <a [routerLink]="['/task-manager/completed-task']" [routerLinkActive]="'active'">Completed</a>
+    <a [routerLink]="['/task-manager/pending-task']" [routerLinkActive]="'active'">Pending</a>
+  </div>
+
+  <ng-container *ngIf="completedTask.length; else nodata">
+  <ul class="task-list">
+    <ng-container *ngFor="let task of completedTask; trackBy: trackById">
+    <li class="task">
+      <div class="form-check custom-checkbox">
+        <input class="form-check-input" type="checkbox" id="flexCheckDefault"
+        [checked]="task.status == 'Completed' " (change)="updateStatus(task.id, $event)">
+        <label class="form-check-label" for="flexCheckDefault"></label>
+      </div>
+      <span class="title">  {{task?.shortDescription}}</span>
+      <button class="delete" (click)="deleteTask(task?.id)">Delete</button>
+    </li>
+    </ng-container>
+  </ul>
+  </ng-container>
+
+  <ng-template #nodata>
+    <div class="no-data">
+      <span> <img src="assets/imgs/not-found.svg" alt=""> <h4> No Completed Tasks are Found! </h4> </span>
+    </div>
+  </ng-template>
+</section>

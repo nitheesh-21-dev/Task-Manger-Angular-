@@ -1,0 +1,187 @@
+.task-manager {
+  max-width: 600px;
+  margin: 50px auto;
+  text-align: center;
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .add-task {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+    input:focus {
+      outline: none !important;
+    }
+    button {
+      padding: 12px 20px;
+      background: #5b6ee1;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+    }
+    input.inp-err{
+      border: 1px solid red;
+    }
+  }
+  .task-menu {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+
+    a {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      color: #1f2937 !important;
+    }
+    a.active {
+      color: #f9fafb !important;
+    }
+    .active {
+      background: #5b6ee1;
+      color: white;
+      border-radius: 6px;
+    }
+  }
+
+  .task-list {
+    list-style: none;
+    padding: 0;
+
+    .task {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 10px;
+      border-bottom: 1px solid #eee;
+
+      .title {
+        flex: 1;
+        text-align: left;
+        margin-left: 4px;
+        max-width: 70%;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        white-space: normal;
+
+        h6{
+          margin-bottom: 2px;
+        }
+      }
+
+      .custom-checkbox {
+        .form-check-input {
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          border: 2px solid #9ca3af;
+          cursor: pointer;
+          position: relative;
+        }
+        .form-check-input:focus {
+          box-shadow: none;
+        }
+        .form-check-input:checked {
+          background-color: #4caf50;
+          border-color: #4caf50;
+        }
+        .form-check-input:checked::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 4px;
+          height: 7px;
+          border: solid white;
+          border-width: 0 2px 2px 0;
+          transform: translate(-50%, -55%) rotate(45deg);
+        }
+        .form-check-input.disable{
+          pointer-events: none !important;
+        }
+      }
+      .delete {
+        padding: 6px 12px;
+        border: 1px solid #ddd;
+        background: white;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+
+  .task-manager {
+    padding: 30px 16px;
+  }
+
+  .add-task input {
+    width: 100%;
+  }
+
+  .task {
+    gap: 10px;
+  }
+
+  .delete {
+    padding: 6px 14px;
+  }
+}
+
+@media (max-width: 576px) {
+
+  .add-task {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-task button {
+    width: 100%;
+  }
+
+  .task-menu {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .task-menu a {
+    padding: 6px 12px;
+  }
+
+  .task {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .task .title {
+    margin: 8px 0;
+    display: -webkit-box;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .delete {
+    align-self: flex-end;
+  }
+}
